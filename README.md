@@ -1,0 +1,24 @@
+# Reflection
+I was told by someone (QUINN) this article takes 20 minutes to read.  I'm embarrassed to say how many hours it took me and it was more than 5 for 25 points. I talked to several people the just got ChatGPT to summarize it. I enjoyed the article but it took me all day.
+
+The article while over all good. The sequence diagrams were helpful. BUt it was very unclear in certain sections, it equivocated using the same term for different entities, it could have used more qualifiers, and certainly lacked examples for some of the scenarios. I plugged much of it in ChatGPT just to get a full understanding of the topic.  I feared, as i still do, that a week from now I won't remember much. I may never experience this on a job either. I dont' regret the article its just i have a lot to do this weekend. I always feel like i'm missing something or will regret it when i cut corners. (BAD TIME MANAGEMENT KEOKI)
+
+1. CSRF and the state Parameter: In your own words, explain how an attacker could perform a Cross-Site Request Forgery (CSRF) attack on an OAuth flow. How does using the state parameter, as recommended, prevent this specific attack?
+The attacker starts authenticating himself using OAuth. After receiving the authorization code, he "waits" for a user to click some faulty advertisement while visiting a site or a phishing email. The victim is tricked into making a request with the attackers authorization code and logs into the the attacker's account. (Perhaps it may even appear the website is still left open from a previous visit.) He thinks its his account and unknowingly uploads or provide the attacker with his personal information. (I vaguely remember maybe even expriencing this. Looking at an account confused why am i seeing someone else's name.)
+
+The client website uses state to identify the user agent.  It is based on session and is saved in the session. By checking the authorization code during the callback to the client, the client can tell that the state issued at the start of the process is different from the current state with the "victim account."  If the states don't match because the user agents has a different state, the attack fails.
+
+
+2. Redirect URI Attacks: The article mentions that validating a redirect_uri by simply checking the domain or allowing subdomains is a common mistake. Describe a hypothetical scenario where a “leaky” redirect_uri validation (e.g., one that allows any path on a valid domain) could be exploited to steal an authorization code.
+
+The client sends its client_id and redirect_uri to the authorization server. The authorization server checks whether the redirect URI is allowed for that client.  The authorization server allows too much leeway in the url and send back the authorization code with the redirect. The attacker steals the code and gains access to the victim's account.
+
+3. User Experience vs. Security: Adding a third-party login option like “Login with Google” is a significant user experience improvement. However, it also introduces complexity and new potential security risks. Based on the article and your own thoughts, describe one key trade-off a development team must consider when deciding to implement OAuth. (For example, think about the balance between convenience for the user and the responsibility of the application to protect user data).
+
+Well the developers of the website are basically delegating the responsibility of authenticating the user to a third party app that it doesn't control. It makes it extremely easy for the user. She doesn't have to create an account, come up with a username and password, give out details maybe address, etc. She just uses "Login with Google" get Google to authorize it and she can use the website immediately as if she always had an account.
+
+There are a few downsides.  While they can blame Google if something goes wrong they can still take a repuation hit and they may still be liable if sensitive data is stolen. Google's site could go down. Google could be compromised.  Google or one of their employees may fail to configure something correctly maybe during an update. This could open every website that uses this service to vulnerabilities.
+
+even with oauth, the client is still required to check state of the user agent, sub and client id. Even if the authorization server implements everything correctly if the client doesn't do those things, it could still open it self up to vulnerabilities even when there is no exposure by Google.
+
+Toast to my 25 points and all day waste of time. So much for getting up early and getting started. Defeated by myself again.
